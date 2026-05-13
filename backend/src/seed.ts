@@ -27,7 +27,7 @@ export const seedDB = async () => {
       { name: 'Admin Boss', email: 'admin@example.com', role: 'admin', dpt: 'Executive', exp: 10, perf: 95, tc: 50 },
       { name: 'Sarah Manager', email: 'sarah@example.com', role: 'manager', dpt: 'Engineering', exp: 8, perf: 92, tc: 40 },
       { name: 'Mike Leader', email: 'mike@example.com', role: 'manager', dpt: 'Design', exp: 7, perf: 88, tc: 35 },
-      { name: 'Mustakim Shaikh', email: 'mustakim.shaikh.prof@gmail.com', role: 'employee', dpt: 'Engineering', exp: 5, perf: 98, tc: 25 },
+      { name: 'Mustakim Shaikh', email: 'anushkasinghhrana@gmail.com', role: 'employee', dpt: 'Engineering', exp: 5, perf: 98, tc: 25 },
       ...Array.from({ length: 16 }).map((_, i) => ({
         name: `Employee ${i + 1}`,
         email: `emp${i + 1}@example.com`,
