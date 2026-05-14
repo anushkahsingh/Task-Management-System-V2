@@ -12,6 +12,7 @@ export default function Tasks() {
   const [form, setForm] = useState({ title: '', description: '', projectId: '', assignedTo: '', priority: 'medium', estimatedHours: 0, deadline: '' });
   const [projects, setProjects] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
+  const [submitting, setSubmitting] = useState(false);
 
   const load = () => { api.get('/tasks').then(r => { setTasks(r.data.data); setLoading(false); }); };
 
@@ -23,10 +24,17 @@ export default function Tasks() {
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault();
-    await api.post('/tasks', form);
-    setShowModal(false);
-    setForm({ title: '', description: '', projectId: '', assignedTo: '', priority: 'medium', estimatedHours: 0, deadline: '' });
-    load();
+    if (submitting) return;
+    setSubmitting(true);
+
+    try {
+      await api.post('/tasks', form);
+      setShowModal(false);
+      setForm({ title: '', description: '', projectId: '', assignedTo: '', priority: 'medium', estimatedHours: 0, deadline: '' });
+      load();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const updateStatus = async (id: string, status: string) => {
@@ -107,7 +115,9 @@ export default function Tasks() {
                 </div>
               </div>
               <div className="form-group"><label className="form-label">Deadline</label><input type="date" value={form.deadline} onChange={e => setForm({...form, deadline: e.target.value})} required /></div>
-              <button className="btn btn-primary" type="submit" style={{ width:'100%', justifyContent:'center' }}>Create Task</button>
+              <button className="btn btn-primary" type="submit" disabled={submitting} style={{ width:'100%', justifyContent:'center' }}>
+                {submitting ? 'Creating…' : 'Create Task'}
+              </button>
             </form>
           </div>
         </div>
